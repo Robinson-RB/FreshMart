@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
   security-events: write
+  packages: write
 
 jobs:
   test-and-sast:
@@ -56,15 +57,3 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:${{ github.event.release.tag_name }}
             ghcr.io/${{ github.repository }}:latest
-
-codeql:
-  runs-on: ubuntu-latest
-  permissions:
-    security-events: write
-    contents: read
-  steps:
-    - uses: actions/checkout@v4
-    - uses: github/codeql-action/init@v3
-      with:
-        languages: javascript-typescript
-    - uses: github/codeql-action/analyze@v3
