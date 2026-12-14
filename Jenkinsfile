@@ -35,7 +35,7 @@ pipeline {
     }
     stage("Deploy with Docker Compose") {
       steps {
-        bat "docker.exe compose up -d --build"
+        bat "\"C:\\Users\\mucyo\\.docker\\cli-plugins\\docker-compose.exe\" -f docker-compose.yml up -d --build"
       }
     }
   }
