@@ -13,5 +13,8 @@
   "dependencies": {
     "express": "4.22.3",
     "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }
