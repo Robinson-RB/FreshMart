@@ -3,5 +3,4 @@ npm-debug.log
 .git
 .github
 dist
-test
 coverage

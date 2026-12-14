@@ -26,5 +26,14 @@ services:
       database:
         condition: service_healthy
 
+  test:
+    build: .
+    environment:
+      DATABASE_URL: postgres://freshmart:${POSTGRES_PASSWORD:-freshmart}@database:5432/freshmart
+    depends_on:
+      database:
+        condition: service_healthy
+    command: npm test
+
 volumes:
   postgres-data:
