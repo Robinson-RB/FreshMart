@@ -1,0 +1,30 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: freshmart
+      POSTGRES_USER: freshmart
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-freshmart}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U freshmart -d freshmart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgres://freshmart:${POSTGRES_PASSWORD:-freshmart}@database:5432/freshmart
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

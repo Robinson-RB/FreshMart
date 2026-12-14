@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FreshMart</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; background: #f4f7f2; color: #17351d; }
+      header { padding: 1.5rem; background: #1f6b32; color: white; }
+      main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+      .status { font-weight: bold; }
+      table { width: 100%; border-collapse: collapse; background: white; }
+      th, td { border-bottom: 1px solid #ddd; padding: .75rem; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <header><h1>FreshMart Supermarket</h1></header>
+    <main>
+      <p>System status: <span id="status" class="status">Checking...</span></p>
+      <h2>Inventory</h2>
+      <table>
+        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+        <tbody id="products"></tbody>
+      </table>
+    </main>
+    <script>
+      async function load() {
+        try {
+          const health = await fetch("/api/health").then(r => r.json());
+          document.querySelector("#status").textContent =
+            `${health.status} (${health.database})`;
+          const products = await fetch("/api/products").then(r => r.json());
+          document.querySelector("#products").innerHTML = products.map(p =>
+            `<tr><td>${p.name}</td><td>${p.category}</td><td>${p.price}</td><td>${p.stock}</td></tr>`
+          ).join("");
+        } catch (error) {
+          document.querySelector("#status").textContent = "API unavailable";
+        }
+      }
+      load();
+    </script>
+  </body>
+</html>
