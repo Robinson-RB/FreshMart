@@ -19,38 +19,76 @@ pipeline {
 
     stage("Install dependencies") {
       steps {
-        sh "npm ci"
+        script {
+          if (isUnix()) {
+            sh "npm ci"
+          } else {
+            bat "npm.cmd ci"
+          }
+        }
       }
     }
 
     stage("Build") {
       steps {
-        sh "npm run build"
+        script {
+          if (isUnix()) {
+            sh "npm run build"
+          } else {
+            bat "npm.cmd run build"
+          }
+        }
       }
     }
 
     stage("Unit and integration tests") {
       steps {
-        sh "npm test"
+        script {
+          if (isUnix()) {
+            sh "npm test"
+          } else {
+            bat "npm.cmd test"
+          }
+        }
       }
     }
 
     stage("SAST") {
       steps {
-        sh "npm audit --audit-level=high"
-        sh """
-          if command -v semgrep >/dev/null 2>&1; then
-            semgrep scan --config auto --error --exclude test .
-          else
-            echo "Semgrep is not installed on this agent; npm audit completed."
-          fi
-        """
+        script {
+          if (isUnix()) {
+            sh "npm audit --audit-level=high"
+            sh """
+              if command -v semgrep >/dev/null 2>&1; then
+                semgrep scan --config auto --error --exclude test .
+              else
+                echo "Semgrep is not installed on this agent; npm audit completed."
+              fi
+            """
+          } else {
+            bat "npm.cmd audit --audit-level=high"
+            bat """
+              where semgrep >nul 2>nul
+              if %ERRORLEVEL% EQU 0 (
+                semgrep scan --config auto --error --exclude test .
+              ) else (
+                echo Semgrep is not installed on this agent; npm audit completed.
+              )
+            """
+          }
+        }
       }
     }
 
     stage("Build container") {
       steps {
-        sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+        script {
+          if (isUnix()) {
+            sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+          } else {
+            bat "docker.exe build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+          }
+        }
       }
     }
 
@@ -59,7 +97,13 @@ pipeline {
         branch "main"
       }
       steps {
-        sh "docker compose up -d --build"
+        script {
+          if (isUnix()) {
+            sh "docker compose up -d --build"
+          } else {
+            bat "docker.exe compose up -d --build"
+          }
+        }
       }
     }
   }
