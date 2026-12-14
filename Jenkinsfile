@@ -34,9 +34,6 @@ pipeline {
       }
     }
     stage("Deploy with Docker Compose") {
-      when {
-        branch "main"
-      }
       steps {
         bat "docker.exe compose up -d --build"
       }
