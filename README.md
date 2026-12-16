@@ -64,7 +64,7 @@ docker compose down -v
 
 The root `Jenkinsfile` provides a declarative build, tests, dependency/SAST checks, container build, and main-branch Docker Compose deployment.
 
-Configure the Jenkins agent with Node.js 20 and Docker access, then create a Pipeline job using this repository. The test stage uses a separate PostgreSQL test database through Docker Compose.
+Configure the Jenkins agent with Node.js 20 and Docker access, then create a Pipeline job using this repository. Jenkins polls GitHub for changes every few minutes and deploys the Docker Compose copy. After changing the trigger, run the job once manually so Jenkins registers SCM polling. The test stage uses a separate PostgreSQL test database through Docker Compose.
 
 ## GitHub Actions
 
