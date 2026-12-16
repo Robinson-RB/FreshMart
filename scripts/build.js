@@ -11,4 +11,5 @@ for (const file of ["package.json", "package-lock.json"]) {
 }
 fs.cpSync(path.join(__dirname, "..", "src"), path.join(dist, "src"), { recursive: true });
 fs.cpSync(path.join(__dirname, "..", "public"), path.join(dist, "public"), { recursive: true });
+fs.cpSync(path.join(__dirname, "..", "db"), path.join(dist, "db"), { recursive: true });
 console.log("FreshMart build created in dist/");

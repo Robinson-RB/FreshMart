@@ -8,8 +8,11 @@ FreshMart is a container-ready Node.js, PostgreSQL, Docker Compose, Jenkins, Git
 - Static web front end: `public/index.html`
 - PostgreSQL schema and seed data: `db/init.sql`
 - Health endpoint: `GET /api/health`
-- Inventory endpoint: `GET /api/products`
-- Sale endpoint: `POST /api/sales`
+- Dashboard summary: `GET /api/dashboard/summary`
+- Product operations: `GET`, `POST`, `PUT`, and `DELETE /api/products`
+- Checkout and sales history: `POST` and `GET /api/sales`
+
+The dashboard provides an overview, inventory management, point of sale, and sales history. It has no login and is intended for local practice only. Tailwind CSS is loaded from its browser CDN, so the browser needs internet access to style the page.
 
 Example sale request:
 
@@ -21,16 +24,29 @@ Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/sales" `
 
 ## Local development with Docker Compose
 
-Create a secret and start the full application:
+Set a local database password and start the application:
 
 ```powershell
 $env:POSTGRES_PASSWORD = "choose-a-strong-password"
-npm ci
-npm test
 docker compose up --build -d
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. The API creates any missing database tables and seed data when it starts.
+
+Run the API tests in a separate, disposable test database (this does not clear the application database):
+
+```powershell
+docker compose run --rm test
+```
+
+For local Node.js development, install dependencies and run the test suite with:
+
+```powershell
+npm.cmd ci
+npm.cmd test
+```
+
+The local test command requires `DATABASE_URL` to point to a PostgreSQL test database.
 
 Stop the stack:
 
@@ -48,9 +64,7 @@ docker compose down -v
 
 The root `Jenkinsfile` provides a declarative build, tests, dependency/SAST checks, container build, and main-branch Docker Compose deployment.
 
-Configure the Jenkins agent with Node.js 20 and Docker access, then create a Pipeline job using this repository.
-
-Semgrep runs when installed on the Jenkins agent. Dependency auditing always runs with `npm audit`.
+Configure the Jenkins agent with Node.js 20 and Docker access, then create a Pipeline job using this repository. The test stage uses a separate PostgreSQL test database through Docker Compose.
 
 ## GitHub Actions
 
@@ -60,27 +74,23 @@ GitHub Packages permissions and `GITHUB_TOKEN` access must be enabled for the re
 
 ## Minikube and Helm
 
-Build the application image inside the Minikube Docker daemon:
+Build and load the application image into Minikube, package the chart, and deploy it:
 
 ```powershell
-minikube start
-minikube docker-env | Invoke-Expression
-docker build -t freshmart:local .
-helm upgrade --install freshmart ./helm/freshmart
+minikube start --driver=docker
+docker build -t freshmart:minikube .
+minikube image load freshmart:minikube
+helm package ./helm/freshmart --destination ./helm
+helm upgrade --install freshmart ./helm/freshmart-1.0.0.tgz --set image.tag=minikube --wait
 ```
 
-Open the service:
+Open the application through a local port forward:
 
 ```powershell
-minikube service freshmart-api
+kubectl port-forward service/freshmart-api 3002:3000
 ```
 
-The chart uses NodePort `30080` by default. For a direct URL:
-
-```powershell
-minikube ip
-# Open http://<minikube-ip>:30080
-```
+Then browse to `http://localhost:3002`. Keep the port-forward command running while using the app.
 
 Upgrade or remove the release:
 

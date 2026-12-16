@@ -7,6 +7,7 @@ COPY src ./src
 COPY public ./public
 COPY scripts ./scripts
 COPY test ./test
+COPY db ./db
 
 ENV NODE_ENV=production
 EXPOSE 3000

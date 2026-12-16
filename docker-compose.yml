@@ -26,12 +26,26 @@ services:
       database:
         condition: service_healthy
 
+  test-database:
+    image: postgres:16-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: freshmart_test
+      POSTGRES_USER: freshmart_test
+      POSTGRES_PASSWORD: freshmart_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U freshmart_test -d freshmart_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   test:
+    profiles: ["test"]
     build: .
     environment:
-      DATABASE_URL: postgres://freshmart:${POSTGRES_PASSWORD:-freshmart}@database:5432/freshmart
+      DATABASE_URL: postgres://freshmart_test:freshmart_test@test-database:5432/freshmart_test
     depends_on:
-      database:
+      test-database:
         condition: service_healthy
     command: npm test
 

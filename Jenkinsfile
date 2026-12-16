@@ -20,7 +20,7 @@ pipeline {
     }
     stage("Unit and integration tests") {
       steps {
-        bat "npm.cmd test"
+        bat "docker-compose.exe run --build --rm test"
       }
     }
     stage("SAST") {
