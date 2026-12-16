@@ -10,29 +10,29 @@
   <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <div class="min-h-screen lg:flex">
       <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-slate-950/40 lg:hidden"></div>
-      <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:static lg:translate-x-0">
-        <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
-          <div class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-600 text-lg font-bold text-white">F</div>
+      <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform lg:static lg:translate-x-0">
+        <div class="flex h-16 items-center gap-2.5 border-b border-slate-100 px-5">
+          <div class="grid h-9 w-9 place-items-center rounded-lg bg-emerald-600 text-base font-bold text-white">F</div>
           <div><p class="font-bold tracking-tight">FreshMart</p><p class="text-xs text-slate-500">Store management</p></div>
         </div>
-        <div class="px-4 pt-6">
+        <div class="px-3 pt-5">
           <p class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Workspace</p>
-          <nav class="mt-3 space-y-1">
-            <button data-view="overview" class="nav-button flex w-full items-center gap-3 rounded-lg bg-emerald-50 px-3 py-2.5 text-left text-sm font-semibold text-emerald-700">
+          <nav class="mt-2 space-y-0.5">
+            <button data-view="overview" class="nav-button flex w-full items-center gap-3 rounded-lg bg-emerald-50 px-3 py-2 text-left text-sm font-semibold text-emerald-700">
               <span aria-hidden="true">⌂</span> Overview
             </button>
-            <button data-view="inventory" class="nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
+            <button data-view="inventory" class="nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
               <span aria-hidden="true">▦</span> Inventory
             </button>
-            <button data-view="pos" class="nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
+            <button data-view="pos" class="nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
               <span aria-hidden="true">＋</span> Point of sale
             </button>
-            <button data-view="sales" class="nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
+            <button data-view="sales" class="nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 hover:bg-slate-100">
               <span aria-hidden="true">↗</span> Sales history
             </button>
           </nav>
         </div>
-        <div class="mt-auto border-t border-slate-100 p-5">
+        <div class="mt-auto border-t border-slate-100 p-4">
           <div class="flex items-center gap-2 text-sm">
             <span id="health-dot" class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
             <span id="health-label" class="text-slate-500">Connecting...</span>
@@ -43,12 +43,12 @@
 
       <main class="min-w-0 flex-1">
         <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-          <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto flex h-16 max-w-screen-2xl items-center justify-between gap-3 px-4 sm:px-5 lg:px-6">
             <div class="flex items-center gap-3">
               <button id="menu-button" class="rounded-lg border border-slate-200 p-2 text-slate-600 lg:hidden" aria-label="Open menu">☰</button>
               <div>
                 <p class="text-xs font-medium text-slate-500">FreshMart / <span id="breadcrumb">Overview</span></p>
-                <h1 id="page-title" class="text-lg font-bold tracking-tight sm:text-xl">Store overview</h1>
+                <h1 id="page-title" class="text-base font-bold tracking-tight sm:text-lg">Store overview</h1>
               </div>
             </div>
             <div class="flex items-center gap-2">
@@ -58,46 +58,46 @@
           </div>
         </header>
 
-        <div class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div class="mx-auto max-w-screen-2xl space-y-4 px-4 py-5 sm:px-5 lg:px-6 lg:py-5">
           <div id="toast" class="hidden rounded-xl border px-4 py-3 text-sm" role="status"></div>
 
-          <section id="overview-view" class="view-panel space-y-6">
+          <section id="overview-view" class="view-panel space-y-4">
             <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div><p class="text-sm text-slate-500">Here’s how your store is doing today.</p></div>
               <p id="today-date" class="text-sm font-medium text-slate-500"></p>
             </div>
-            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Today’s sales</p><p id="metric-revenue" class="mt-3 text-2xl font-bold">—</p>
-                <p class="mt-2 text-xs text-slate-400">Completed checkout total</p>
+            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Today’s sales</p><p id="metric-revenue" class="mt-2 text-xl font-bold">—</p>
+                <p class="mt-1 text-xs text-slate-400">Completed checkout total</p>
               </article>
-              <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Transactions</p><p id="metric-transactions" class="mt-3 text-2xl font-bold">—</p>
-                <p class="mt-2 text-xs text-slate-400">Sales recorded today</p>
+              <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Transactions</p><p id="metric-transactions" class="mt-2 text-xl font-bold">—</p>
+                <p class="mt-1 text-xs text-slate-400">Sales recorded today</p>
               </article>
-              <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-slate-500">Products</p><p id="metric-products" class="mt-3 text-2xl font-bold">—</p>
-                <p class="mt-2 text-xs text-slate-400">Items in your catalog</p>
+              <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <p class="text-sm font-medium text-slate-500">Products</p><p id="metric-products" class="mt-2 text-xl font-bold">—</p>
+                <p class="mt-1 text-xs text-slate-400">Items in your catalog</p>
               </article>
-              <article class="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
-                <p class="text-sm font-medium text-amber-800">Low stock</p><p id="metric-low-stock" class="mt-3 text-2xl font-bold text-amber-900">—</p>
-                <p class="mt-2 text-xs text-amber-700">Products with 5 or fewer units</p>
+              <article class="rounded-xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
+                <p class="text-sm font-medium text-amber-800">Low stock</p><p id="metric-low-stock" class="mt-2 text-xl font-bold text-amber-900">—</p>
+                <p class="mt-1 text-xs text-amber-700">Products with 5 or fewer units</p>
               </article>
             </div>
-            <div class="grid gap-6 xl:grid-cols-5">
+            <div class="grid gap-4 xl:grid-cols-5">
               <article class="rounded-2xl border border-slate-200 bg-white xl:col-span-3">
-                <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                   <div><h2 class="font-semibold">Recent sales</h2><p class="mt-1 text-sm text-slate-500">Latest completed transactions</p></div>
                   <button data-view="sales" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800">View all</button>
                 </div>
                 <div id="overview-sales" class="divide-y divide-slate-100"></div>
               </article>
               <article class="rounded-2xl border border-slate-200 bg-white xl:col-span-2">
-                <div class="border-b border-slate-100 px-5 py-4">
+                <div class="border-b border-slate-100 px-4 py-3">
                   <h2 class="font-semibold">Inventory snapshot</h2><p class="mt-1 text-sm text-slate-500">Stock value at current prices</p>
                 </div>
-                <div class="px-5 py-5"><p id="metric-inventory-value" class="text-2xl font-bold">—</p><p class="mt-1 text-sm text-slate-500">Estimated value of available stock</p></div>
-                <div class="border-t border-slate-100 px-5 py-4"><button data-view="inventory" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800">Manage inventory →</button></div>
+                <div class="px-4 py-4"><p id="metric-inventory-value" class="text-xl font-bold">—</p><p class="mt-1 text-sm text-slate-500">Estimated value of available stock</p></div>
+                <div class="border-t border-slate-100 px-4 py-3"><button data-view="inventory" class="text-sm font-semibold text-emerald-700 hover:text-emerald-800">Manage inventory →</button></div>
               </article>
             </div>
           </section>
@@ -114,7 +114,7 @@
             <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <div class="overflow-x-auto">
                 <table class="w-full min-w-[700px] text-left text-sm">
-                  <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3">Product</th><th class="px-5 py-3">Category</th><th class="px-5 py-3">Price</th><th class="px-5 py-3">Stock</th><th class="px-5 py-3 text-right">Actions</th></tr></thead>
+                  <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-2.5">Product</th><th class="px-4 py-2.5">Category</th><th class="px-4 py-2.5">Price</th><th class="px-4 py-2.5">Stock</th><th class="px-4 py-2.5 text-right">Actions</th></tr></thead>
                   <tbody id="inventory-rows" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
@@ -125,18 +125,18 @@
           <section id="pos-view" class="view-panel hidden space-y-5">
             <div><h2 class="text-lg font-semibold">Point of sale</h2><p class="mt-1 text-sm text-slate-500">Add items to a cart and complete checkout.</p></div>
             <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-              <div class="space-y-4">
-                <input id="pos-search" type="search" placeholder="Find a product..." class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+              <div class="space-y-3">
+                <input id="pos-search" type="search" placeholder="Find a product..." class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
                 <div id="pos-products" class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3"></div>
               </div>
-              <aside class="rounded-2xl border border-slate-200 bg-white xl:sticky xl:top-24">
-                <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h3 class="font-semibold">Current sale</h3><p id="cart-count" class="mt-1 text-xs text-slate-500">No items yet</p></div><button id="clear-cart" class="text-sm font-medium text-slate-500 hover:text-rose-600">Clear</button></div>
-                <div id="cart-items" class="max-h-80 divide-y divide-slate-100 overflow-y-auto px-5"></div>
+              <aside class="rounded-xl border border-slate-200 bg-white xl:sticky xl:top-20">
+                <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3"><div><h3 class="font-semibold">Current sale</h3><p id="cart-count" class="mt-1 text-xs text-slate-500">No items yet</p></div><button id="clear-cart" class="text-sm font-medium text-slate-500 hover:text-rose-600">Clear</button></div>
+                <div id="cart-items" class="max-h-80 divide-y divide-slate-100 overflow-y-auto px-4"></div>
                 <div id="cart-empty" class="px-5 py-8 text-center text-sm text-slate-400">Add products to start a sale.</div>
-                <div class="border-t border-slate-100 p-5">
+                <div class="border-t border-slate-100 p-4">
                   <div class="flex items-center justify-between text-sm text-slate-500"><span>Subtotal</span><span id="cart-subtotal">RWF 0.00</span></div>
                   <div class="mt-2 flex items-center justify-between font-semibold"><span>Total</span><span id="cart-total" class="text-lg">RWF 0.00</span></div>
-                  <button id="checkout-button" class="mt-5 w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" disabled>Complete sale</button>
+                  <button id="checkout-button" class="mt-4 w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300" disabled>Complete sale</button>
                 </div>
               </aside>
             </div>
@@ -147,7 +147,7 @@
             <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <div class="overflow-x-auto">
                 <table class="w-full min-w-[650px] text-left text-sm">
-                  <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3">Sale</th><th class="px-5 py-3">Date and time</th><th class="px-5 py-3">Items</th><th class="px-5 py-3 text-right">Total</th></tr></thead>
+                  <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-2.5">Sale</th><th class="px-4 py-2.5">Date and time</th><th class="px-4 py-2.5">Items</th><th class="px-4 py-2.5 text-right">Total</th></tr></thead>
                   <tbody id="sales-rows" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
@@ -210,7 +210,7 @@
         document.querySelectorAll(".view-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== `${view}-view`));
         document.querySelectorAll(".nav-button").forEach((button) => {
           const active = button.dataset.view === view;
-          button.className = `nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm ${active ? "bg-emerald-50 font-semibold text-emerald-700" : "font-medium text-slate-600 hover:bg-slate-100"}`;
+            button.className = `nav-button flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm ${active ? "bg-emerald-50 font-semibold text-emerald-700" : "font-medium text-slate-600 hover:bg-slate-100"}`;
         });
         document.querySelector("#breadcrumb").textContent = names[view];
         document.querySelector("#page-title").textContent = view === "overview" ? "Store overview" : names[view];
@@ -252,9 +252,9 @@
         const recent = state.sales.slice(0, 5);
         document.querySelector("#overview-sales").innerHTML = recent.length
           ? recent.map((sale) => `
-            <div class="flex items-center justify-between gap-3 px-5 py-4">
+            <div class="flex items-center justify-between gap-3 px-4 py-3">
               <div class="flex min-w-0 items-center gap-3">
-                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-xs font-bold text-emerald-700">${escapeHtml(String(sale.id).padStart(2, "0"))}</div>
+                <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-700">${escapeHtml(String(sale.id).padStart(2, "0"))}</div>
                 <div class="min-w-0"><p class="font-medium">Sale #${sale.id}</p><p class="truncate text-xs text-slate-500">${escapeHtml((sale.items || []).map((item) => `${item.name} × ${item.quantity}`).join(", "))}</p></div>
               </div>
               <span class="shrink-0 text-sm font-semibold">${currency(sale.total)}</span>
@@ -278,11 +278,11 @@
         );
         document.querySelector("#inventory-rows").innerHTML = products.map((product) => `
           <tr class="hover:bg-slate-50">
-            <td class="px-5 py-4"><div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-700">${escapeHtml(initials(product.name))}</span><span class="font-medium">${escapeHtml(product.name)}</span></div></td>
-            <td class="px-5 py-4 text-slate-500">${escapeHtml(product.category)}</td>
-            <td class="px-5 py-4 font-medium">${currency(product.price)}</td>
-            <td class="px-5 py-4"><span class="rounded-full px-2.5 py-1 text-xs font-semibold ${product.stock <= 5 ? "bg-amber-100 text-amber-800" : "bg-emerald-50 text-emerald-700"}">${product.stock} ${product.stock === 1 ? "unit" : "units"}</span></td>
-            <td class="px-5 py-4 text-right"><button data-edit="${product.id}" class="rounded-md px-2 py-1 font-medium text-emerald-700 hover:bg-emerald-50">Edit</button><button data-delete="${product.id}" class="ml-1 rounded-md px-2 py-1 font-medium text-rose-600 hover:bg-rose-50">Delete</button></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 place-items-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-700">${escapeHtml(initials(product.name))}</span><span class="font-medium">${escapeHtml(product.name)}</span></div></td>
+            <td class="px-4 py-3 text-slate-500">${escapeHtml(product.category)}</td>
+            <td class="px-4 py-3 font-medium">${currency(product.price)}</td>
+            <td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-xs font-semibold ${product.stock <= 5 ? "bg-amber-100 text-amber-800" : "bg-emerald-50 text-emerald-700"}">${product.stock} ${product.stock === 1 ? "unit" : "units"}</span></td>
+            <td class="px-4 py-3 text-right"><button data-edit="${product.id}" class="rounded-md px-2 py-1 font-medium text-emerald-700 hover:bg-emerald-50">Edit</button><button data-delete="${product.id}" class="ml-1 rounded-md px-2 py-1 font-medium text-rose-600 hover:bg-rose-50">Delete</button></td>
           </tr>`).join("");
         document.querySelector("#inventory-empty").classList.toggle("hidden", products.length > 0);
       }
@@ -294,9 +294,9 @@
         );
         document.querySelector("#pos-products").innerHTML = products.length
           ? products.map((product) => `
-            <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <article class="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
               <div class="flex items-start justify-between gap-3"><div class="min-w-0"><h3 class="truncate font-semibold">${escapeHtml(product.name)}</h3><p class="mt-1 text-xs text-slate-500">${escapeHtml(product.category)}</p></div><span class="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">${product.stock} left</span></div>
-              <div class="mt-4 flex items-center justify-between"><span class="font-semibold">${currency(product.price)}</span><button data-add="${product.id}" ${product.stock <= 0 ? "disabled" : ""} class="rounded-lg px-3 py-2 text-sm font-semibold ${product.stock <= 0 ? "cursor-not-allowed bg-slate-100 text-slate-400" : "bg-emerald-600 text-white hover:bg-emerald-700"}">Add</button></div>
+              <div class="mt-3 flex items-center justify-between"><span class="font-semibold">${currency(product.price)}</span><button data-add="${product.id}" ${product.stock <= 0 ? "disabled" : ""} class="rounded-lg px-3 py-1.5 text-sm font-semibold ${product.stock <= 0 ? "cursor-not-allowed bg-slate-100 text-slate-400" : "bg-emerald-600 text-white hover:bg-emerald-700"}">Add</button></div>
             </article>`).join("")
           : '<p class="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">No matching products.</p>';
       }
@@ -311,7 +311,7 @@
         document.querySelector("#cart-count").textContent = count ? `${count} ${count === 1 ? "item" : "items"}` : "No items yet";
         document.querySelector("#cart-empty").classList.toggle("hidden", items.length > 0);
         document.querySelector("#cart-items").innerHTML = items.map(({ product, quantity }) => `
-          <div class="flex items-center justify-between gap-3 py-3">
+          <div class="flex items-center justify-between gap-3 py-2.5">
             <div class="min-w-0"><p class="truncate text-sm font-medium">${escapeHtml(product.name)}</p><p class="mt-1 text-xs text-slate-500">${currency(Number(product.price) * quantity)}</p></div>
             <div class="flex shrink-0 items-center gap-2"><button data-quantity="${product.id}" data-change="-1" class="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50" aria-label="Remove one">−</button><span class="w-5 text-center text-sm">${quantity}</span><button data-quantity="${product.id}" data-change="1" ${quantity >= product.stock ? "disabled" : ""} class="grid h-7 w-7 place-items-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40" aria-label="Add one">+</button></div>
           </div>`).join("");
@@ -322,7 +322,7 @@
 
       function renderSales() {
         document.querySelector("#sales-rows").innerHTML = state.sales.map((sale) => `
-          <tr class="hover:bg-slate-50"><td class="px-5 py-4 font-semibold">#${sale.id}</td><td class="px-5 py-4 text-slate-500">${escapeHtml(new Date(sale.created_at).toLocaleString())}</td><td class="px-5 py-4 text-slate-500">${escapeHtml((sale.items || []).map((item) => `${item.name} × ${item.quantity}`).join(", "))}</td><td class="px-5 py-4 text-right font-semibold">${currency(sale.total)}</td></tr>`).join("");
+          <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-semibold">#${sale.id}</td><td class="px-4 py-3 text-slate-500">${escapeHtml(new Date(sale.created_at).toLocaleString())}</td><td class="px-4 py-3 text-slate-500">${escapeHtml((sale.items || []).map((item) => `${item.name} × ${item.quantity}`).join(", "))}</td><td class="px-4 py-3 text-right font-semibold">${currency(sale.total)}</td></tr>`).join("");
         document.querySelector("#sales-empty").classList.toggle("hidden", state.sales.length > 0);
       }
 
